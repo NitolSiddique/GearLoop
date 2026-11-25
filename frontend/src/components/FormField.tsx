@@ -1,0 +1,3 @@
+import type { InputHTMLAttributes, ReactNode } from "react"
+type Props = InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string; hint?: string; children?: ReactNode }
+export default function FormField({ label, error, hint, id, children, ...inputProps }: Props) { const inputId = id ?? inputProps.name ?? label.toLowerCase().replaceAll(" ", "-"); return <div className="field"><label htmlFor={inputId}>{label}</label>{children ?? <input id={inputId} aria-invalid={!!error} aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined} {...inputProps}/ >}{hint && <small id={`${inputId}-hint`}>{hint}</small>}{error && <small id={`${inputId}-error`} className="form-error" role="alert">{error}</small>}</div> }
