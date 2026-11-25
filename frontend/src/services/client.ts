@@ -71,3 +71,15 @@ export async function request<T>(url: string, init: RequestInit = {}): Promise<T
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
 }
+
+export async function requestBlob(url: string, init: RequestInit = {}): Promise<Blob> {
+  if (!url.startsWith("/api/v1/")) throw new Error("API requests must use a relative /api/v1 URL")
+  const send = () => fetch(url, { ...init, credentials: "include", headers: { ...Object.fromEntries(new Headers(init.headers).entries()), ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}) } })
+  let response = await send()
+  if (response.status === 401) {
+    if (await refresh()) response = await send()
+    else { accessToken = null; endSession?.("Your session expired, please log in again") }
+  }
+  if (!response.ok) throw await apiError(response)
+  return response.blob()
+}
