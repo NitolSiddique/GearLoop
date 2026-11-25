@@ -2,3 +2,6 @@ fastapi[standard]>=0.141.1
 sqlmodel
 psycopg[binary]
 python-dotenv
+pyjwt>=2.7
+argon2-cffi
+tzdata

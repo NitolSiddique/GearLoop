@@ -1,72 +1,60 @@
-# FastAPI + React Template
+# GearLoop
 
-FastAPI backend + Vite/React/TypeScript frontend, deployed to Vercel as one project.
+Sports & outdoor gear rental management system (CSE309 Final Project).
 
-```
-backend/    FastAPI app (routes under /api)
-frontend/   Vite + React + TypeScript
-vercel.json Vercel setup: /api/* goes to backend, everything else to frontend
-```
+React + TypeScript frontend, FastAPI backend, Supabase PostgreSQL, deployed on Vercel.
 
-## Requirements
+- **Live app:** _add your Vercel URL here_
+- **API docs:** `<live url>/api/docs`
+- **Documentation:** [`docs/01-prd.md`](docs/01-prd.md), [`docs/02-srs.md`](docs/02-srs.md), [`docs/03-tdd.md`](docs/03-tdd.md)
 
-- [Python](https://www.python.org/downloads/) 3.10+
-- [Node.js](https://nodejs.org/) 22+
+## Test accounts
 
-> On macOS/Linux, use `python3` instead of `python`.
+Passwords are given to the instructor only in the submission form and the PDF report (never in this repository).
+
+| User ID (login email) | Role |
+|---|---|
+| admin1@gearloop-demo.com | ADMIN |
+| admin2@gearloop-demo.com | ADMIN |
+| user1@gearloop-demo.com | USER |
+| user2@gearloop-demo.com | USER |
+| user3@gearloop-demo.com | USER |
+
+### Shared group with mixed permissions
+
+Group **Himalaya Trek Crew**, owner **user1@gearloop-demo.com**.
+
+| Member | What they may do in the group |
+|---|---|
+| user1 (owner) | Everything: create and edit group rentals, assign items, plus rename or delete the group and manage members |
+| user2 | View, create group rentals, edit/cancel pending group rentals (no assigning) |
+| user3 | View and assign items to members (cannot create or edit rentals) |
+
+Sample data (gear, rentals in every status including an overdue one, and a group rental) is created by the seed script.
 
 ## Run locally
 
-**Backend** (terminal 1):
-
 ```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
+# 1. configure
+cp .env.example .env        # fill in JWT_SECRET_KEY, PASSWORD_PEPPER, DATABASE_URL, seed passwords
+
+# 2. backend (from the backend/ folder)
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-fastapi dev main.py
+python -m app.seed                                     # creates tables, demo accounts, categories
+uvicorn main:app --reload                              # http://localhost:8000/api/docs
+
+# 3. frontend (from the frontend/ folder)
+npm install && npm run dev                             # http://localhost:5173
 ```
 
-**Frontend** (terminal 2):
+`.env` is git-ignored. Only `.env.example` (placeholders) is committed.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Security overview
 
-Open http://localhost:5173 and click **Say hello**. Vite forwards `/api` requests to the backend on port 8000.
-
-To run it the way Vercel does instead, from the project root:
-
-```bash
-npm install -g vercel
-vercel dev -L
-```
-
-> Add new Python packages to `backend/requirements.txt`.
-
-## Class exercise
-
-Send an ID, name and email from React to FastAPI and show the reply.
-
-1. In `backend/main.py`, uncomment the `EXERCISE (part 1)` block. Try `POST /api/user` at http://localhost:8000/docs.
-2. In `frontend/src/App.tsx`, uncomment `<UserForm />` and the `UserForm` function (`EXERCISE (part 2)`).
-3. Fill in the form at http://localhost:5173 and click **Send**.
-
-Try an invalid email (send it from `/docs`, since the browser blocks it in the form): FastAPI returns `422` without any extra code.
-
-## Deploy to Vercel
-
-1. Push the repo to GitHub.
-2. Go to https://vercel.com/new, import the repo and click **Deploy**. Keep **Root Directory** as `./`.
-
-Every push to `main` redeploys automatically. Or deploy from your machine with `vercel --prod`.
-
-## Troubleshooting
-
-- **"Running scripts is disabled" in PowerShell:** run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
-- **`fastapi` not found:** activate the virtual environment first.
-- **`Request failed: 500` in the app:** the backend isn't running.
-- **App at localhost:8000 shows an old version:** delete `frontend/dist`.
-- **Vercel build fails:** check **Build Logs** in the Vercel dashboard, and make sure `npm run build` works in `frontend/`.
+- Passwords: argon2id with a server-side pepper (`PASSWORD_PEPPER`).
+- Access token: JWT, 15 minutes, holds user id and role; verified on every request.
+- Refresh token: random, httpOnly cookie, stored hashed, rotated on every use, reuse is detected.
+- Roles `USER` / `ADMIN`; permissions are resolved on the server from the role in the database (`backend/app/rbac.py`).
+- Banned users and revoked sessions are rejected on the very next request.
+- Failed logins, logins, logouts, password changes and admin actions are written to an audit log with IP and browser.
