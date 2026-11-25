@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import DataTable from "../../components/DataTable";
+import EmptyState from "../../components/EmptyState";
 import ErrorBanner from "../../components/ErrorBanner";
 import Pagination from "../../components/Pagination";
 import ReasonDialog from "../../components/ReasonDialog";
@@ -275,7 +276,7 @@ export default function AdminUsers() {
       {loading ? (
         <Spinner />
       ) : (
-        rows && (
+        rows && rows.items.length > 0 ? (
           <>
             <DataTable
               columns={columns}
@@ -289,7 +290,12 @@ export default function AdminUsers() {
               onPageChange={setPage}
             />
           </>
-        )
+        ) : rows ? (
+          <EmptyState
+            title="No users found"
+            description="No users match these filters."
+          />
+        ) : null
       )}
       <ReasonDialog
         open={banTarget !== null}

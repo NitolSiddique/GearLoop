@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import DataTable from "../../components/DataTable";
+import EmptyState from "../../components/EmptyState";
 import ErrorBanner from "../../components/ErrorBanner";
 import Pagination from "../../components/Pagination";
 import Spinner from "../../components/Spinner";
@@ -162,7 +163,7 @@ export default function AdminGroups() {
       {loading ? (
         <Spinner />
       ) : (
-        rows && (
+        rows && rows.items.length > 0 ? (
           <>
             <DataTable
               rows={rows.items}
@@ -176,7 +177,12 @@ export default function AdminGroups() {
               onPageChange={setPage}
             />
           </>
-        )
+        ) : rows ? (
+          <EmptyState
+            title="No groups found"
+            description="No groups match these filters."
+          />
+        ) : null
       )}
       <ConfirmDialog
         open={confirm}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import DataTable from "../../components/DataTable";
+import EmptyState from "../../components/EmptyState";
 import ErrorBanner from "../../components/ErrorBanner";
 import Pagination from "../../components/Pagination";
 import Spinner from "../../components/Spinner";
@@ -254,7 +255,7 @@ export default function AdminRentals() {
       {loading ? (
         <Spinner />
       ) : (
-        rows && (
+        rows && visible.length > 0 ? (
           <>
             <DataTable columns={cols} rows={visible} rowKey={(r) => r.id} />
             <Pagination
@@ -264,7 +265,16 @@ export default function AdminRentals() {
               onPageChange={setPage}
             />
           </>
-        )
+        ) : rows ? (
+          <EmptyState
+            title={overdue ? "No overdue rentals on this page" : "No rentals"}
+            description={
+              overdue
+                ? "The overdue shortcut filters only the rentals on the loaded page."
+                : "No rentals match these filters."
+            }
+          />
+        ) : null
       )}
       <ConfirmDialog
         open={confirm}

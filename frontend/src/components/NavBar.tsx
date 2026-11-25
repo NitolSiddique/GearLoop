@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
+import Spinner from "./Spinner";
 export default function NavBar() {
   const { status, user, logout, can } = useAuth();
   const [open, setOpen] = useState(false);
@@ -12,15 +13,20 @@ export default function NavBar() {
       <button
         className="menu-toggle"
         type="button"
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle menu"
+        onClick={() => setOpen((current) => !current)}
+        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
+        aria-controls="primary-navigation"
       >
         ☰
       </button>
-      <nav className={open ? "nav open" : "nav"}>
+      <nav
+        id="primary-navigation"
+        className={open ? "nav open" : "nav"}
+        aria-label="Primary navigation"
+      >
         {status === "loading" ? (
-          <span>Loading session…</span>
+          <Spinner />
         ) : user ? (
           <>
             {can("rental:read:own") && (
@@ -90,8 +96,12 @@ export default function NavBar() {
           </>
         ) : (
           <>
-            <Link to="/login">Log in</Link>
-            <Link className="btn btn-primary" to="/register">
+            <Link to="/login" onClick={() => setOpen(false)}>Log in</Link>
+            <Link
+              className="btn btn-primary"
+              to="/register"
+              onClick={() => setOpen(false)}
+            >
               Create account
             </Link>
           </>

@@ -80,6 +80,13 @@ export async function requestBlob(url: string, init: RequestInit = {}): Promise<
     if (await refresh()) response = await send()
     else { accessToken = null; endSession?.("Your session expired, please log in again") }
   }
-  if (!response.ok) throw await apiError(response)
+  if (!response.ok) {
+    const error = await apiError(response)
+    if (response.status === 403 && error.detail === "Account is banned") {
+      accessToken = null
+      endSession?.("Your account has been banned")
+    }
+    throw error
+  }
   return response.blob()
 }
