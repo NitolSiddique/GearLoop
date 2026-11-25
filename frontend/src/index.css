@@ -251,3 +251,25 @@ input, select, textarea { width: 100%; min-width: 0; padding: .72rem .8rem; bord
   .rental-status-filter select { min-width: 0; }
   .group-rental-items li { align-items: flex-start; flex-direction: column; gap: .15rem; }
 }
+
+.admin-page { display: grid; gap: 1rem; }
+.admin-page h1, .admin-page h2 { margin: .25rem 0; }
+.admin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.admin-stat { display: grid; gap: .4rem; }
+.admin-stat span { color: var(--muted); }
+.admin-stat strong { font-size: 1.8rem; }
+.admin-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+.admin-filters label, .admin-page > label, .admin-inline-form label { display: grid; gap: .35rem; font-weight: 650; }
+.admin-filters input, .admin-filters select, .admin-page > label input, .admin-page > label select, .admin-inline-form input, .admin-inline-form textarea { min-height: 2.65rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: white; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-actions .btn { min-height: 2.35rem; padding: .5rem .8rem; }
+.data-table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.data-table th, .data-table td { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.data-table th { background: #f1f5f0; }
+.data-table tr:last-child td { border-bottom: 0; }
+.check-label { display: flex !important; align-items: center; gap: .5rem !important; }
+.admin-inline-form { display: grid; gap: .8rem; max-width: 520px; }
+.admin-inline-form textarea { min-height: 5rem; }
+.admin-rental-actions { margin-top: 1rem; }
+@media (max-width: 520px) { .admin-filters { display: grid; grid-template-columns: 1fr; } .admin-filters label { width: 100%; } }

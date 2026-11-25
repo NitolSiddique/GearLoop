@@ -13,14 +13,24 @@ import RentalDetail from "./pages/user/RentalDetail"
 import Groups from "./pages/user/Groups"
 import GroupDetail from "./pages/user/GroupDetail"
 import Profile from "./pages/user/Profile"
+import AdminOverview from "./pages/admin/AdminOverview"
+import AdminUsers from "./pages/admin/AdminUsers"
+import AdminUserDetail from "./pages/admin/AdminUserDetail"
+import AdminRentals from "./pages/admin/AdminRentals"
+import AdminGroups from "./pages/admin/AdminGroups"
 
 export default function App() {
   return <Routes><Route element={<Layout />}>
     <Route path="/" element={<Catalog />} />
     <Route path="/gear/:id" element={<GearDetail />} />
     <Route path="/rentals/new" element={<ProtectedRoute permission="rental:create"><NewRental /></ProtectedRoute>} />
-    <Route path="/rentals" element={<ProtectedRoute permission="rental:read"><MyRentals /></ProtectedRoute>} />
-    <Route path="/rentals/:id" element={<ProtectedRoute permission="rental:read"><RentalDetail /></ProtectedRoute>} />
+    <Route path="/my-rentals" element={<ProtectedRoute permission="rental:read:own"><MyRentals /></ProtectedRoute>} />
+    <Route path="/rentals/:id" element={<ProtectedRoute permission={["rental:read:own", "rental:read:all"]}><RentalDetail /></ProtectedRoute>} />
+    <Route path="/admin" element={<ProtectedRoute permission="stats:read"><AdminOverview /></ProtectedRoute>} />
+    <Route path="/admin/users" element={<ProtectedRoute permission="user:read"><AdminUsers /></ProtectedRoute>} />
+    <Route path="/admin/users/:id" element={<ProtectedRoute permission="user:read"><AdminUserDetail /></ProtectedRoute>} />
+    <Route path="/admin/rentals" element={<ProtectedRoute permission="rental:read:all"><AdminRentals /></ProtectedRoute>} />
+    <Route path="/admin/groups" element={<ProtectedRoute permission="group:read:all"><AdminGroups /></ProtectedRoute>} />
     <Route path="/groups" element={<ProtectedRoute><Groups /></ProtectedRoute>} />
     <Route path="/groups/:id" element={<ProtectedRoute><GroupDetail /></ProtectedRoute>} />
     <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />

@@ -7,6 +7,7 @@ import ErrorBanner from "../../components/ErrorBanner"
 import FormField from "../../components/FormField"
 import Spinner from "../../components/Spinner"
 import StatusBadge from "../../components/StatusBadge"
+import AdminRentalActions from "../../components/AdminRentalActions"
 import { ApiError } from "../../services/client"
 import { cancelRental, deleteRental, getRental, updateRental } from "../../services/rentals"
 import type { RentalRead } from "../../types/rental"
@@ -52,7 +53,7 @@ export default function RentalDetail() {
     setSaving(true); setActionError("")
     try {
       if (confirmAction === "cancel") setRental(await cancelRental(rental.id))
-      else { await deleteRental(rental.id); navigate("/rentals", { replace: true }); return }
+      else { await deleteRental(rental.id); navigate("/my-rentals", { replace: true }); return }
       setConfirmAction(null)
     } catch (caught) { setActionError(explainError(caught)); setConfirmAction(null) }
     finally { setSaving(false) }
@@ -74,15 +75,15 @@ export default function RentalDetail() {
   }
 
   if (loading) return <Spinner />
-  if (error) return <section className="rental-page"><ErrorBanner message={error} onRetry={() => void load()} /><Link to="/rentals">Back to my rentals</Link></section>
-  if (!rental) return <EmptyState title="Rental unavailable" action={<Link to="/rentals">Back to my rentals</Link>} />
+  if (error) return <section className="rental-page"><ErrorBanner message={error} onRetry={() => void load()} /><Link to="/my-rentals">Back to my rentals</Link></section>
+  if (!rental) return <EmptyState title="Rental unavailable" action={<Link to="/my-rentals">Back to my rentals</Link>} />
 
   const owner = rental.owner_id === user?.id
   const canEdit = owner && rental.status === "PENDING"
   const canCancel = owner && ["PENDING", "APPROVED"].includes(rental.status)
   const canDelete = owner && deletableStatuses.includes(rental.status)
   return <article className="rental-page rental-detail-page">
-    <Link className="back-link" to="/rentals">← Back to my rentals</Link>
+    <Link className="back-link" to="/my-rentals">← Back to my rentals</Link>
     <header className="rental-detail-header"><div><p className="eyebrow">Rental #{rental.id}</p><h1>{rental.items.map(item => item.gear_name).join(", ") || "Rental details"}</h1></div><StatusBadge status={rental.status} /></header>
     {actionError && <ErrorBanner message={actionError} />}
     <section className="rental-detail-card card"><h2>Rental period</h2><p>{showDate(rental.start_date)} – {showDate(rental.end_date)}</p>{rental.is_overdue && <p className="overdue-note">This rental is overdue.</p>}
@@ -94,6 +95,7 @@ export default function RentalDetail() {
       {editingDates && <form className="edit-rental-form" onSubmit={saveDates} noValidate><h2>Edit rental dates</h2><div className="rental-date-grid"><FormField label="Start date" htmlFor="edit-rental-start"><input id="edit-rental-start" type="date" value={editDates.start_date} onChange={event => setEditDates(current => ({ ...current, start_date: event.target.value }))} /></FormField><FormField label="End date" htmlFor="edit-rental-end"><input id="edit-rental-end" type="date" min={editDates.start_date || undefined} value={editDates.end_date} onChange={event => setEditDates(current => ({ ...current, end_date: event.target.value }))} /></FormField></div>{editError && <p className="form-error" role="alert">{editError}</p>}<div className="rental-actions"><button className="btn btn-primary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save dates"}</button><button className="btn btn-ghost" type="button" onClick={() => { setEditingDates(false); setEditError("") }} disabled={saving}>Stop editing</button></div></form>}
       {(canEdit || canCancel || canDelete) && !editingDates && <div className="rental-actions">{canEdit && <button className="btn btn-ghost" type="button" onClick={() => { setEditDates({ start_date: rental.start_date, end_date: rental.end_date }); setEditingDates(true) }}>Edit dates</button>}{canCancel && <button className="btn btn-danger" type="button" onClick={() => setConfirmAction("cancel")}>Cancel rental</button>}{canDelete && <button className="btn btn-ghost" type="button" onClick={() => setConfirmAction("delete")}>Delete rental</button>}</div>}
     </section>
+    <AdminRentalActions rental={rental} onUpdated={setRental} />
     <ConfirmDialog open={confirmAction !== null} title={confirmAction === "delete" ? "Delete this rental?" : "Cancel this rental?"} description={confirmAction === "delete" ? "This rental will be removed from your rental history. This action cannot be undone." : "This rental request will be cancelled. You cannot undo this action."} confirmLabel={confirmAction === "delete" ? "Delete rental" : "Cancel rental"} busy={saving} onConfirm={() => void runAction()} onCancel={() => setConfirmAction(null)} />
   </article>
 }
