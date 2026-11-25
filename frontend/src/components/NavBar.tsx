@@ -1,4 +1,14 @@
 import { Link } from "react-router-dom"
 import { useState } from "react"
 import { useAuth } from "../auth/AuthContext"
-export default function NavBar(){const {status,user,logout,can}=useAuth(),[open,setOpen]=useState(false);return <header className="topbar"><Link className="brand" to="/">GearLoop<span>+</span></Link><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle menu">☰</button><nav className={open?"nav open":"nav"}>{status==="loading"?<span>Loading session…</span>:user?<><Link to="/my-rentals">My rentals</Link><Link to="/groups">Groups</Link>{can("user:read")&&<Link to="/admin">Admin</Link>}<span className="user-name">{user.full_name}</span><button className="button ghost" onClick={()=>void logout()}>Log out</button></>:<><Link to="/login">Log in</Link><Link className="button primary" to="/register">Create account</Link></>}</nav></header>}
+export default function NavBar(){
+  const {status,user,logout,can}=useAuth()
+  const [open,setOpen]=useState(false)
+  return <header className="topbar"><Link className="brand" to="/">GearLoop<span>+</span></Link><button className="menu-toggle" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>☰</button><nav className={open?"nav open":"nav"}>
+    {status==="loading"?<span>Loading session…</span>:user?<>
+      {can("rental:read")&&<Link to="/rentals" onClick={()=>setOpen(false)}>My rentals</Link>}
+      {can("rental:create")&&<Link to="/rentals/new" onClick={()=>setOpen(false)}>Request gear</Link>}
+      <Link to="/groups">Groups</Link>{can("user:read")&&<Link to="/admin">Admin</Link>}<span className="user-name">{user.full_name}</span><button className="btn btn-ghost" type="button" onClick={()=>void logout()}>Log out</button>
+    </>:<><Link to="/login">Log in</Link><Link className="btn btn-primary" to="/register">Create account</Link></>}
+  </nav></header>
+}

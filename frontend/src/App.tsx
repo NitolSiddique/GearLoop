@@ -7,11 +7,17 @@ import Forbidden from "./pages/public/Forbidden"
 import NotFound from "./pages/public/NotFound"
 import Catalog from "./pages/public/Catalog"
 import GearDetail from "./pages/public/GearDetail"
+import NewRental from "./pages/user/NewRental"
+import MyRentals from "./pages/user/MyRentals"
+import RentalDetail from "./pages/user/RentalDetail"
 
 export default function App() {
   return <Routes><Route element={<Layout />}>
     <Route path="/" element={<Catalog />} />
     <Route path="/gear/:id" element={<GearDetail />} />
+    <Route path="/rentals/new" element={<ProtectedRoute permission="rental:create"><NewRental /></ProtectedRoute>} />
+    <Route path="/rentals" element={<ProtectedRoute permission="rental:read"><MyRentals /></ProtectedRoute>} />
+    <Route path="/rentals/:id" element={<ProtectedRoute permission="rental:read"><RentalDetail /></ProtectedRoute>} />
     <Route path="/login" element={<ProtectedRoute guestOnly><Login /></ProtectedRoute>} />
     <Route path="/register" element={<ProtectedRoute guestOnly><Register /></ProtectedRoute>} />
     <Route path="/403" element={<Forbidden />} />

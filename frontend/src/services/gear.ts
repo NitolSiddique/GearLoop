@@ -13,6 +13,7 @@ export interface GearFilters {
   category_id?: number
   min_price?: number
   max_price?: number
+  status?: "AVAILABLE" | "MAINTENANCE" | "RETIRED"
   available_from?: string
   available_to?: string
   sort?: "name" | "daily_rate" | "created_at"
