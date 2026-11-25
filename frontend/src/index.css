@@ -143,6 +143,54 @@ input, select, textarea { width: 100%; min-width: 0; padding: .72rem .8rem; bord
 .confirm-dialog h2 { margin: 0 0 .5rem; }
 .confirm-dialog p { color: var(--muted); line-height: 1.5; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+.groups-page { width: 100%; max-width: 1040px; margin: 0 auto; }
+.groups-page > .back-link { margin: 0 0 1rem; }
+.groups-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.groups-header h1 { margin: .2rem 0; font-size: clamp(1.8rem, 4vw, 2.6rem); overflow-wrap: anywhere; }
+.group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.group-card, .group-management-card, .group-rental-card { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
+.group-card h2 { margin: .35rem 0 .5rem; overflow-wrap: anywhere; }
+.group-card .eyebrow { margin: 0; }
+.group-description { margin: 0 0 1rem; white-space: pre-line; }
+.group-create-form, .group-management-card { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.group-create-form h2, .group-management-card h2, .group-management-card h3 { margin: 0; }
+.group-section { margin-top: 2rem; }
+.group-section > h2, .group-section-header h2 { margin: 0; }
+.group-section-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.group-section-header p { margin: .2rem 0 0; }
+.group-owner-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.member-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.member-table { width: 100%; min-width: 720px; border-collapse: collapse; }
+.member-table th, .member-table td { padding: .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.member-table th { background: #f5f8f4; color: var(--muted); font-size: .8rem; }
+.member-table tr:last-child td { border-bottom: 0; }
+.member-table td:first-child { min-width: 180px; }
+.member-email { display: block; margin-top: .2rem; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.permission-toggle { display: inline-flex; justify-content: center; width: 100%; cursor: pointer; }
+.permission-toggle input, .permission-checkboxes input, .group-gear-option input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
+.permission-checkboxes { display: flex; flex-wrap: wrap; gap: .8rem 1.25rem; padding: 0; border: 0; }
+.permission-checkboxes legend { margin-bottom: .5rem; font-weight: 700; }
+.permission-checkboxes label { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; }
+.group-rental-form { display: grid; gap: 1rem; }
+.group-rental-form > p { margin: 0; }
+.group-gear-picker { display: grid; gap: .5rem; padding: 0; border: 0; }
+.group-gear-picker legend { margin-bottom: .35rem; font-weight: 700; }
+.group-gear-option { display: flex; align-items: center; gap: .65rem; padding: .65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+.group-gear-option input { flex: 0 0 auto; }
+.group-rental-list { display: grid; gap: 1rem; }
+.group-rental-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.group-rental-heading p { margin: 0; font-size: .85rem; }
+.group-rental-heading h3 { margin: .25rem 0; overflow-wrap: anywhere; }
+.group-rental-card > p { margin: .6rem 0; }
+.group-rental-items { display: grid; gap: .35rem; margin: .75rem 0; padding: .75rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); list-style: none; }
+.group-rental-items li { display: flex; justify-content: space-between; gap: .75rem; }
+.group-rental-items li span:first-child { overflow-wrap: anywhere; }
+.group-rental-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.group-rental-edit { display: grid; gap: .8rem; margin-top: .75rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.group-rental-edit h4 { margin: 0; }
+.assignment-dialog form { display: grid; gap: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.success-message { padding: .7rem .9rem; border-radius: var(--radius-sm); background: #eaf3ed; color: #245f41; }
 
 @media (max-width: 760px) {
   .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -174,4 +222,11 @@ input, select, textarea { width: 100%; min-width: 0; padding: .72rem .8rem; bord
   .rental-item-list li { align-items: flex-start; flex-direction: column; gap: .3rem; }
   .rental-form-actions, .dialog-actions { justify-content: stretch; }
   .rental-form-actions .btn, .dialog-actions .btn { flex: 1; }
+  .groups-header, .group-section-header { align-items: flex-start; flex-direction: column; }
+  .group-grid { grid-template-columns: 1fr; }
+  .group-owner-actions { width: 100%; }
+  .group-owner-actions .btn { flex: 1; }
+  .rental-status-filter { width: 100%; }
+  .rental-status-filter select { min-width: 0; }
+  .group-rental-items li { align-items: flex-start; flex-direction: column; gap: .15rem; }
 }

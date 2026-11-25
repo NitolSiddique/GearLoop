@@ -10,6 +10,8 @@ import GearDetail from "./pages/public/GearDetail"
 import NewRental from "./pages/user/NewRental"
 import MyRentals from "./pages/user/MyRentals"
 import RentalDetail from "./pages/user/RentalDetail"
+import Groups from "./pages/user/Groups"
+import GroupDetail from "./pages/user/GroupDetail"
 
 export default function App() {
   return <Routes><Route element={<Layout />}>
@@ -18,6 +20,8 @@ export default function App() {
     <Route path="/rentals/new" element={<ProtectedRoute permission="rental:create"><NewRental /></ProtectedRoute>} />
     <Route path="/rentals" element={<ProtectedRoute permission="rental:read"><MyRentals /></ProtectedRoute>} />
     <Route path="/rentals/:id" element={<ProtectedRoute permission="rental:read"><RentalDetail /></ProtectedRoute>} />
+    <Route path="/groups" element={<ProtectedRoute><Groups /></ProtectedRoute>} />
+    <Route path="/groups/:id" element={<ProtectedRoute><GroupDetail /></ProtectedRoute>} />
     <Route path="/login" element={<ProtectedRoute guestOnly><Login /></ProtectedRoute>} />
     <Route path="/register" element={<ProtectedRoute guestOnly><Register /></ProtectedRoute>} />
     <Route path="/403" element={<Forbidden />} />

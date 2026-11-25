@@ -69,7 +69,7 @@ export default function Catalog() {
     {loading ? <Spinner /> : results && <>
       <div className="catalog-results-heading"><h2>Available gear</h2><span className="muted">{results.total} {results.total === 1 ? "item" : "items"}</span></div>
       {results.items.length ? <div className="gear-grid">{results.items.map(item => <GearCard key={item.id} item={item} />)}</div> : <EmptyState title="No gear found" description="Try changing your search or filters." />}
-      <Pagination page={results.page} size={results.size} total={results.total} onPageChange={setPage} />
+      <Pagination page={results.page} size={results.size} total={results.total} onPageChange={setPage} ariaLabel="Catalog pages" />
     </>}
   </div>
 }

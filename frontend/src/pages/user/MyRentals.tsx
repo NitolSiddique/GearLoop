@@ -45,7 +45,7 @@ export default function MyRentals() {
         <p className="rental-total">Total {showAmount(rental.total_cost)} <span className="muted">· Deposit {showAmount(rental.total_deposit)}</span></p>
         <Link className="btn btn-ghost" to={`/rentals/${rental.id}`}>View rental</Link>
       </article>)}</div>
-      <Pagination page={result.page} size={result.size} total={result.total} onPageChange={setPage} />
+      <Pagination page={result.page} size={result.size} total={result.total} onPageChange={setPage} ariaLabel="My rental pages" />
     </> : <EmptyState title="No rentals here yet" description={status === "ALL" ? "Browse the catalog to request gear for your next plan." : `You don't have any ${status.toLowerCase()} rentals.`} action={status === "ALL" ? <Link className="btn btn-primary" to="/">Browse gear</Link> : undefined} />)}
   </section>
 }

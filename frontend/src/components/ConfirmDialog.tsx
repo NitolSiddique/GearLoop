@@ -5,12 +5,13 @@ type Props = {
   title: string
   description: string
   confirmLabel?: string
+  cancelLabel?: string
   busy?: boolean
   onConfirm: () => void
   onCancel: () => void
 }
 
-export default function ConfirmDialog({ open, title, description, confirmLabel = "Confirm", busy = false, onConfirm, onCancel }: Props) {
+export default function ConfirmDialog({ open, title, description, confirmLabel = "Confirm", cancelLabel = "Keep rental", busy = false, onConfirm, onCancel }: Props) {
   useEffect(() => {
     if (!open) return
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape" && !busy) onCancel() }
@@ -24,7 +25,7 @@ export default function ConfirmDialog({ open, title, description, confirmLabel =
       <h2 id="confirm-title">{title}</h2>
       <p id="confirm-description">{description}</p>
       <div className="dialog-actions">
-        <button className="btn btn-ghost" type="button" onClick={onCancel} disabled={busy}>Keep rental</button>
+        <button className="btn btn-ghost" type="button" onClick={onCancel} disabled={busy}>{cancelLabel}</button>
         <button className="btn btn-danger" type="button" onClick={onConfirm} disabled={busy}>{busy ? "Please wait…" : confirmLabel}</button>
       </div>
     </section>
