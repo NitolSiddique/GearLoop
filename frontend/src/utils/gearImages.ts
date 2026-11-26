@@ -10,46 +10,86 @@ export const GEAR_FALLBACK_IMAGE =
     </svg>`
   );
 
-const KEYWORD_IMAGES: Array<{ keywords: string[]; url: string }> = [
+// Ordered from most specific multi-word phrases to generic single-word keywords.
+const ITEM_KEYWORD_IMAGES: Array<{ keywords: string[]; url: string }> = [
+  // Water safety must match before generic "jacket"
+  {
+    keywords: ["life jacket", "life vest", "flotation", "pfd"],
+    url: "https://images.unsplash.com/photo-1779866732550-0c7a5722f988?auto=format&fit=crop&w=800&q=80",
+  },
+  // Specific tent types must match before generic "backpack" or "tent"
+  {
+    keywords: ["backpacking tent", "ultralight tent", "2-person"],
+    url: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["dome tent", "4-person"],
+    url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
+  },
+  // Specific bike types
+  {
+    keywords: ["mountain bike", "mtb", "trail bike"],
+    url: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["city bike", "commuter bike", "road bike", "urban bike"],
+    url: "https://images.unsplash.com/photo-1663788910909-a62aa04b1ed7?auto=format&fit=crop&w=800&q=80",
+  },
+  // Specific camping & hiking gear
+  {
+    keywords: ["sleeping bag", "sleeping pad", "mattress", "quilt"],
+    url: "https://images.unsplash.com/photo-1749069557239-62fd97bf379e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["camp stove", "camping stove", "burner", "cookware", "kettle"],
+    url: "https://images.unsplash.com/photo-1768146336075-c081a5702c50?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["trekking poles", "hiking poles", "poles"],
+    url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["hiking backpack", "backpack", "rucksack", "daypack"],
+    url: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+  },
+  // Team sports
+  {
+    keywords: ["cricket kit", "cricket"],
+    url: "https://images.unsplash.com/photo-1630739297562-edb7ba5379af?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["football kit", "football", "soccer"],
+    url: "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=80",
+  },
+  // Water sports
+  {
+    keywords: ["single kayak", "kayak", "canoe", "paddle", "raft", "sup", "oar"],
+    url: "https://images.unsplash.com/photo-1596837012903-e10114613a8e?auto=format&fit=crop&w=800&q=80",
+  },
+  // Generic fallback item keywords
   {
     keywords: ["tent", "shelter", "bivy", "tarp"],
     url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
   },
   {
-    keywords: ["backpack", "rucksack", "daypack", "pack"],
-    url: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    keywords: ["sleeping bag", "sleeping", "mattress", "pad", "quilt"],
-    url: "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    keywords: ["stove", "burner", "cookware", "kettle", "cook"],
-    url: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80",
+    keywords: ["bike", "bicycle"],
+    url: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=800&q=80",
   },
   {
     keywords: ["belay", "harness", "rope", "climbing", "carabiner", "helmet"],
     url: "https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=800&q=80",
   },
   {
-    keywords: ["kayak", "paddle", "canoe", "raft", "oar", "sup"],
-    url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    keywords: ["lantern", "headlamp", "flashlight", "lamp", "light"],
+    keywords: ["lantern", "headlamp", "flashlight", "lamp"],
     url: "https://images.unsplash.com/photo-1517824806704-9040b037703b?auto=format&fit=crop&w=800&q=80",
   },
   {
-    keywords: ["poles", "pole", "trekking"],
-    url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    keywords: ["hammock", "chair"],
+    keywords: ["hammock", "camp chair", "chair"],
     url: "https://images.unsplash.com/photo-1520095972714-909e91b0cee3?auto=format&fit=crop&w=800&q=80",
   },
   {
     keywords: ["cooler", "ice chest", "thermos"],
-    url: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80",
+    url: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80",
   },
   {
     keywords: ["jacket", "shell", "parka", "fleece", "rainwear"],
@@ -58,6 +98,30 @@ const KEYWORD_IMAGES: Array<{ keywords: string[]; url: string }> = [
   {
     keywords: ["boots", "boot", "footwear", "shoe"],
     url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+  },
+];
+
+// Distinct fallback photo per category so no two unrelated categories share an image.
+const CATEGORY_FALLBACK_IMAGES: Array<{ keywords: string[]; url: string }> = [
+  {
+    keywords: ["water sports", "water"],
+    url: "https://images.unsplash.com/photo-1596837012903-e10114613a8e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["cycling", "bike"],
+    url: "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["camping", "camp"],
+    url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["hiking", "trekking"],
+    url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    keywords: ["team sports", "sports"],
+    url: "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -74,9 +138,16 @@ export function getGearImage(item: {
     return custom;
   }
 
-  const haystack = `${item.name} ${item.category ?? ""}`.toLowerCase();
-  for (const entry of KEYWORD_IMAGES) {
-    if (entry.keywords.some((kw) => haystack.includes(kw))) {
+  const name = item.name.toLowerCase();
+  for (const entry of ITEM_KEYWORD_IMAGES) {
+    if (entry.keywords.some((kw) => name.includes(kw))) {
+      return entry.url;
+    }
+  }
+
+  const category = (item.category ?? "").toLowerCase();
+  for (const entry of CATEGORY_FALLBACK_IMAGES) {
+    if (entry.keywords.some((kw) => category.includes(kw))) {
       return entry.url;
     }
   }
