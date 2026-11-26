@@ -101,13 +101,25 @@ export default function NavBar() {
           </>
         ) : (
           <>
-            <Link to="/login" onClick={() => setOpen(false)}>Log in</Link>
+            <Link to="/" onClick={() => setOpen(false)}>
+              Catalog
+            </Link>
+            <Link to="/login" onClick={() => setOpen(false)}>
+              Sign in
+            </Link>
             <Link
               className="btn btn-primary"
               to="/register"
               onClick={() => setOpen(false)}
             >
-              Create account
+              Register
+            </Link>
+            <Link
+              className="nav-admin-link"
+              to="/admin/login"
+              onClick={() => setOpen(false)}
+            >
+              Admin
             </Link>
           </>
         )}

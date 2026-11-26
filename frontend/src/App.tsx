@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import Login from "./pages/public/Login";
+import AdminLogin from "./pages/public/AdminLogin";
 import Register from "./pages/public/Register";
 import Forbidden from "./pages/public/Forbidden";
 import NotFound from "./pages/public/NotFound";
@@ -157,6 +158,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/register"
           element={

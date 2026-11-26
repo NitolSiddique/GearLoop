@@ -6,6 +6,7 @@ import Spinner from "../../components/Spinner"
 import StatusBadge from "../../components/StatusBadge"
 import { getGear, getGearAvailability } from "../../services/gear"
 import type { BookedRange, GearRead } from "../../types/gear"
+import { GEAR_FALLBACK_IMAGE, getGearImage } from "../../utils/gearImages"
 
 const money = (amount: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(amount)
 const date = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString()
@@ -43,7 +44,20 @@ export default function GearDetail() {
   return <article className="gear-detail card">
     <Link to="/" className="back-link">← Back to catalog</Link>
     <div className="detail-layout">
-      <div className="detail-image">{gear.image_url ? <img src={gear.image_url} alt={gear.name} /> : <span aria-hidden="true">✦</span>}</div>
+      <div className="detail-image">
+        <img
+          src={getGearImage({
+            name: gear.name,
+            category: gear.category_name,
+            image_url: gear.image_url,
+          })}
+          alt={gear.name}
+          onError={(e) => {
+            e.currentTarget.onerror = null
+            e.currentTarget.src = GEAR_FALLBACK_IMAGE
+          }}
+        />
+      </div>
       <div className="detail-copy"><p className="eyebrow">{gear.category_name}</p><h1>{gear.name}</h1><StatusBadge status={gear.status} />
         {gear.size_model && <p><strong>Size / model:</strong> {gear.size_model}</p>}
         <p><strong>Condition:</strong> {gear.condition}</p>
