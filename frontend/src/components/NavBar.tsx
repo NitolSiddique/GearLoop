@@ -45,6 +45,11 @@ export default function NavBar() {
             <Link to="/profile" onClick={() => setOpen(false)}>
               Profile
             </Link>
+            {user.role === "ADMIN" && (
+              <Link to="/admin" onClick={() => setOpen(false)}>
+                Admin
+              </Link>
+            )}
             {can("user:read") && (
               <>
                 <Link to="/admin" onClick={() => setOpen(false)}>

@@ -132,7 +132,7 @@ export default function AdminRentals() {
     },
   ];
   return (
-    <main className="page admin-page">
+    <section className="admin-page">
       <h1>Rental moderation</h1>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
       {summary && (
@@ -285,6 +285,6 @@ export default function AdminRentals() {
         onConfirm={() => void remove()}
         onCancel={() => setConfirm(false)}
       />
-    </main>
+    </section>
   );
 }

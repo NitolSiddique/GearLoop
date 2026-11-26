@@ -163,7 +163,7 @@ export default function AdminUsers() {
             // The server also prevents admins from banning themselves or peers.
             <button
               className="btn btn-danger"
-              disabled={busy || r.role === "ADMIN"}
+              disabled={busy || r.role === "ADMIN" || r.id === user?.id}
               onClick={() => setBanTarget(r.id)}
             >
               Ban
@@ -181,7 +181,7 @@ export default function AdminUsers() {
     },
   ];
   return (
-    <main className="page admin-page">
+    <section className="admin-page">
       <h1>Users</h1>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
       {summary && (
@@ -310,6 +310,6 @@ export default function AdminUsers() {
         }
         onCancel={() => setBanTarget(null)}
       />
-    </main>
+    </section>
   );
 }

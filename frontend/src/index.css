@@ -107,6 +107,9 @@ a {
   background: #edf2ed;
   color: var(--ink);
 }
+.btn-full {
+  width: 100%;
+}
 .form,
 .auth-card form {
   display: grid;
@@ -142,6 +145,13 @@ small,
   border-radius: var(--radius);
   color: var(--danger);
   background: var(--danger-bg);
+}
+.notice {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  color: var(--green-dark);
+  background: #eaf3ed;
+  margin-bottom: var(--space-3);
 }
 .error-banner {
   display: flex;

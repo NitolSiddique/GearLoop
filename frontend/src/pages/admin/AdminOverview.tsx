@@ -22,7 +22,7 @@ export default function AdminOverview() {
     void load();
   }, [load]);
   return (
-    <main className="page admin-page">
+    <section className="admin-page">
       <h1>Admin overview</h1>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
       {loading ? (
@@ -53,6 +53,6 @@ export default function AdminOverview() {
           </div>
         )
       )}
-    </main>
+    </section>
   );
 }

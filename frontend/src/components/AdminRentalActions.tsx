@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import ErrorBanner from "./ErrorBanner";
 import ReasonDialog from "./ReasonDialog";
@@ -23,6 +23,11 @@ export default function AdminRentalActions({
   const [returnDate, setReturnDate] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  useEffect(() => {
+    setNotes("");
+    setReturnDate("");
+    setDeposit(false);
+  }, [rental.id, rental.status]);
   const enabled =
     can("rental:approve") || can("rental:issue") || can("rental:return");
   async function run(action: () => Promise<RentalRead>) {

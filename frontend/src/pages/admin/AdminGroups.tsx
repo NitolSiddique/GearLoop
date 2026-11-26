@@ -118,7 +118,7 @@ export default function AdminGroups() {
     },
   ];
   return (
-    <main className="page admin-page">
+    <section className="admin-page">
       <h1>Group moderation</h1>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
       {summary && (
@@ -193,6 +193,6 @@ export default function AdminGroups() {
         onConfirm={() => void remove()}
         onCancel={() => setConfirm(false)}
       />
-    </main>
+    </section>
   );
 }

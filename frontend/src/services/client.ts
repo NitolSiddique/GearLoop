@@ -28,19 +28,30 @@ async function apiError(response: Response): Promise<ApiError> {
 
 const wait = (ms: number) => new Promise<void>(resolve => window.setTimeout(resolve, ms))
 
-async function refreshOnce(): Promise<boolean> {
+export async function refreshWithRetry(): Promise<TokenResponse> {
   let response = await fetch("/api/v1/auth/refresh", { method: "POST", credentials: "include" })
   if (!response.ok) {
     const error = await apiError(response)
     if (response.status === 401 && error.detail === "Refresh token was just rotated, retry") {
       await wait(500)
       response = await fetch("/api/v1/auth/refresh", { method: "POST", credentials: "include" })
+    } else {
+      throw error
     }
   }
-  if (!response.ok) return false
+  if (!response.ok) throw await apiError(response)
   const data = await response.json() as TokenResponse
   accessToken = data.access_token
-  return true
+  return data
+}
+
+async function refreshOnce(): Promise<boolean> {
+  try {
+    await refreshWithRetry()
+    return true
+  } catch {
+    return false
+  }
 }
 
 function refresh(): Promise<boolean> {

@@ -1,4 +1,4 @@
-import { request, setToken } from "./client"
+import { refreshWithRetry, request, setToken } from "./client"
 import type { MeRead, RegisterRequest, TokenResponse, UserRead } from "../types/user"
 
 export type AuthResponse = TokenResponse
@@ -23,9 +23,7 @@ export async function register(data: RegisterRequest): Promise<UserRead> {
 }
 
 export async function refresh(): Promise<AuthResponse> {
-  const result = await request<AuthResponse>("/api/v1/auth/refresh", { method: "POST" })
-  setToken(result.access_token)
-  return result
+  return refreshWithRetry()
 }
 
 export const restore = refresh

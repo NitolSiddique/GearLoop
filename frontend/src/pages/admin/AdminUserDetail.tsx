@@ -26,7 +26,7 @@ export default function AdminUserDetail() {
     void load();
   }, [load]);
   return (
-    <main className="page admin-page">
+    <section className="admin-page">
       <Link to="/admin/users">← Users</Link>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
       {loading ? (
@@ -128,6 +128,6 @@ export default function AdminUserDetail() {
       ) : (
         <EmptyState title="User unavailable" />
       )}
-    </main>
+    </section>
   );
 }
