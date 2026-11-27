@@ -51,14 +51,9 @@ export default function NavBar() {
               </Link>
             )}
             {can("user:read") && (
-              <>
-                <Link to="/admin" onClick={() => setOpen(false)}>
-                  Overview
-                </Link>
-                <Link to="/admin/users" onClick={() => setOpen(false)}>
-                  Users
-                </Link>
-              </>
+              <Link to="/admin/users" onClick={() => setOpen(false)}>
+                Users
+              </Link>
             )}
             {can("rental:read:all") && (
               <Link to="/admin/rentals" onClick={() => setOpen(false)}>

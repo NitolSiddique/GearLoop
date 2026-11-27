@@ -16,7 +16,13 @@ def _normalize(url: str) -> str:
     return url
 
 
-DATABASE_URL = _normalize(os.getenv("DATABASE_URL", "sqlite:///./gearloop.db"))
+_raw_db_url = os.getenv("DATABASE_URL", "").strip()
+if not _raw_db_url:
+    if os.getenv("VERCEL"):
+        raise RuntimeError("Missing required environment variable: DATABASE_URL")
+    _raw_db_url = "sqlite:///./gearloop.db"
+
+DATABASE_URL = _normalize(_raw_db_url)
 
 if DATABASE_URL.startswith("sqlite"):
     # Local development: a file database, no setup needed.
