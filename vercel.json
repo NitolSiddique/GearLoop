@@ -11,7 +11,7 @@
       "framework": "vite",
       "rewrites": [
         {
-          "source": "/((?!api/|assets/).*)",
+          "source": "/((?!api(?:/|$)|assets/).*)",
           "destination": "/index.html"
         }
       ]
@@ -19,7 +19,7 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/api(?:/(.*))?",
       "destination": { "service": "backend" }
     },
     {
