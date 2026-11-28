@@ -1,8 +1,10 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 # Importing the models registers every table with SQLModel before create_all runs.
@@ -54,6 +56,13 @@ app.include_router(gear_router)
 app.include_router(rentals_router)
 app.include_router(groups_router)
 app.include_router(admin_router)
+
+
+
+
+@app.get("/api", include_in_schema=False)
+def api_root() -> RedirectResponse:
+    return RedirectResponse(url="/api/docs")
 
 
 @app.get("/api/health")
