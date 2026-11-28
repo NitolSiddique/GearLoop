@@ -109,6 +109,7 @@ def require_permission(*required: str):
 # ---------- route policy check (FR-RBAC-3) ----------
 # Routes that are intentionally open to everyone. Anything else must be protected.
 PUBLIC_ROUTES: set[tuple[str, str]] = {
+    ("GET", "/api"),
     ("GET", "/api/health"),
     ("POST", "/api/v1/auth/register"),
     ("POST", "/api/v1/auth/login"),
