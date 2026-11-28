@@ -4,16 +4,17 @@
 |---|---|
 | Project | GearLoop – Sports & Outdoor Gear Rental Management System |
 | Course | CSE309, Autumn 2026 – Final Project |
-| Version | 2.0 |
-| Status | Draft |
-| Last updated | 24 November 2026 |
+| Version | 2.1 |
+| Status | Final |
+| Last updated | 28 November 2026 |
 
 ### Revision history
 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | Nov 2026 | Initial SRS (Customer / Staff / Admin, scopes in token). |
-| 2.0 | 24 Nov 2026 | Optional items (automatic lockout, automated tests) removed; two roles (USER, ADMIN); permissions resolved on the server from the database role; session management with refresh rotation; groups with per-member permissions; admin dashboard, audit, security view and CSV export; use cases added; deployment on Vercel + Supabase. |
+| 2.0 | 24 Nov 2026 | Automatic lockout removed; two roles (USER, ADMIN); permissions resolved on the server from the database role; session management with refresh rotation; groups with per-member permissions; admin dashboard, audit, security view and CSV export; use cases added; deployment on Vercel + Supabase. |
+| 2.1 | 28 Nov 2026 | Final sync with implemented codebase: documented pytest auth/RBAC suite (`backend/tests/test_auth_rbac.py`), added `/admin/login` public page, standardized `/api/v1/auth/refresh` path. |
 
 ---
 
@@ -126,7 +127,7 @@ Guest, User, Admin, Group Owner, Group Member. An Admin is also a User and can u
 **UC-03 Restore session / refresh token**
 - **Actor:** User (automatic). **Precondition:** refresh cookie present.
 - **Main flow:**
-  1. On page load the SPA shows a loading state and calls `POST /auth/refresh`.
+  1. On page load the SPA shows a loading state and calls `POST /api/v1/auth/refresh`.
   2. The server hashes the cookie token and finds the session.
   3. The server rotates the refresh token, sets a new cookie and returns a new access token.
   4. The SPA marks the user as authenticated and renders the protected page (no flash of guest content).
@@ -187,7 +188,7 @@ Priority tags: **[M]** Must, **[S]** Should.
 
 ### 4.2 Sessions and Refresh (FR-SESS)
 - **FR-SESS-1 [M]** The refresh token shall be a random opaque value sent only in an httpOnly, Secure, SameSite=Lax cookie scoped to the auth path, valid for 7 days. Only its SHA-256 hash is stored.
-- **FR-SESS-2 [M]** `POST /auth/refresh` shall rotate the refresh token (new value, old value invalidated) and return a new access token.
+- **FR-SESS-2 [M]** `POST /api/v1/auth/refresh` shall rotate the refresh token (new value, old value invalidated) and return a new access token.
 - **FR-SESS-3 [M]** Presenting an already-rotated refresh token shall be treated as theft: the session is revoked and `refresh_reuse_detected` is logged. A short grace window (10 seconds) shall avoid false positives from two tabs refreshing at once.
 - **FR-SESS-4 [M]** Logout shall revoke the current session on the server (so its access token also stops working), clear the cookie, and log `logout`.
 - **FR-SESS-5 [M]** A user shall list their active sessions (browser, IP, created, last used, current flag).
@@ -267,7 +268,7 @@ Priority tags: **[M]** Must, **[S]** Should.
 
 ### 5.1 User Interface
 - Responsive React SPA with role-specific navigation, guards and dashboards.
-- Public pages: Home/Catalog, Gear Detail, Login, Register.
+- Public pages: Home/Catalog, Gear Detail, Login, Admin Login (`/admin/login`), Register.
 - User pages: My Rentals, New Rental, Rental Detail, Groups, Group Detail, Profile (including password change and sessions).
 - Admin pages: Overview, Users, User Detail, Rentals, Groups, Gear, Categories, Audit Log, Security.
 - Also: 403 and 404 pages, a session-loading screen, clear validation messages, and loading/error/empty states on every data page. No console errors on main pages.
@@ -313,7 +314,7 @@ Priority tags: **[M]** Must, **[S]** Should.
 - Linting and formatting (ruff, ESLint).
 
 ### 6.6 Verification (NFR-TEST)
-- Automated tests are out of scope. Behaviour is verified manually through the OpenAPI docs (`/api/docs`) and the live verification checklist in the TDD (401/403/404 cases, ban on next request, group flags, safety rules, audit entries).
+- Core auth and RBAC flows are verified by the automated pytest suite (`backend/tests/test_auth_rbac.py`, `backend/requirements-dev.txt`), alongside manual verification through the OpenAPI docs (`/api/docs`) and the live verification checklist in the TDD (401/403/404 cases, ban on next request, group flags, safety rules, audit entries).
 
 ### 6.7 Deployment and Portability (NFR-DEP)
 - Deployed on Vercel (frontend and API) with a hosted Supabase database; configuration through environment variables; a seed script creates demo accounts and sample data; README lists test accounts (email and role, no passwords).
@@ -400,4 +401,4 @@ Entities: User, Session, Category, GearItem, Rental, RentalItem, Group, GroupMem
 - No email service, so no email password reset or notifications.
 - No no-show handling for approved rentals beyond manual cancellation.
 - Group ownership transfer and leaving a group are not supported.
-- No automatic brute-force lockout and no automated test suite (optional course items).
+- No automatic brute-force lockout (optional course item; automated auth/RBAC tests are included in `backend/tests/test_auth_rbac.py`).

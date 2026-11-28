@@ -4,9 +4,9 @@
 |---|---|
 | Project | GearLoop – Sports & Outdoor Gear Rental Management System |
 | Course | CSE309, Autumn 2026 – Final Project (secure multi-user application) |
-| Version | 2.0 |
-| Status | Draft |
-| Last updated | 24 November 2026 |
+| Version | 2.1 |
+| Status | Final |
+| Last updated | 28 November 2026 |
 | Stack | React + TypeScript (Vite), FastAPI (Python), REST, JWT auth, RBAC, Supabase (PostgreSQL), Vercel |
 
 ### Revision history
@@ -14,7 +14,8 @@
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | Nov 2026 | Initial PRD (Customer / Staff / Admin, scopes, Docker deployment). |
-| 2.0 | 24 Nov 2026 | Aligned with the CSE309 final-project requirements: two roles (user, admin), session management, groups with per-member permissions, admin dashboard, security features, live deployment on Vercel with Supabase. Staff role, settings screen, reports, brute-force lockout and the automated test suite removed (optional items dropped due to time). |
+| 2.0 | 24 Nov 2026 | Aligned with the CSE309 final-project requirements: two roles (user, admin), session management, groups with per-member permissions, admin dashboard, security features, live deployment on Vercel with Supabase. Staff role, settings screen, reports, and brute-force lockout removed. |
+| 2.1 | 28 Nov 2026 | Final sync with implemented codebase: added automated auth/RBAC pytest suite (`backend/tests/test_auth_rbac.py`), marked completed milestones Done. |
 
 ---
 
@@ -51,7 +52,7 @@ Small gear rental shops often track inventory, bookings, and returns on paper or
 - Staff role, rental settings screen, utilization/popularity reports.
 - Group ownership transfer, members leaving on their own, account self-deletion, email change.
 - Handling of no-show approved rentals (an admin can cancel them manually).
-- Automatic brute-force lockout and an automated test suite (optional course items; failed logins are still recorded and visible to admins; verification is manual).
+- Automatic brute-force lockout (optional course item; failed logins are still recorded and visible to admins). Automated auth/RBAC verification is covered by `backend/tests/test_auth_rbac.py` alongside manual `/api/docs` checks.
 
 ## 4. Target Users and Roles
 
@@ -220,7 +221,7 @@ Public endpoints (gear catalog, categories, register, login, refresh) need no pe
 | Risk | Mitigation |
 |---|---|
 | Very short timeline (viva 26 Nov, submission 28 Nov) | Build security and admin features first; keep the gear/rental domain minimal; defer all Could-Have items. |
-| Security mistakes (RBAC scattered, token handling) | One RBAC module, server-side checks, startup route-policy check, manual 401/403/404 checks. |
+| Security mistakes (RBAC scattered, token handling) | One RBAC module, server-side checks, startup route-policy check, automated pytest auth/RBAC suite (`backend/tests/test_auth_rbac.py`), and manual 401/403/404 checks. |
 | Availability logic bugs | Centralize the date-overlap check in one service and check it manually with overlapping dates. |
 | Serverless limits (cold starts, no shared memory) | DB-backed sessions instead of in-memory state; NullPool for Supabase pooler. |
 | SPA deep links and cookies failing on Vercel | Same-origin `/api` rewrite, SPA fallback to `index.html`, verify on live URL early. |
@@ -232,8 +233,8 @@ Public endpoints (gear catalog, categories, register, login, refresh) need no pe
 |---|---|---|
 | M1 | Project idea and name finalized (GearLoop) | Done |
 | M2 | PRD, SRS, TDD in `docs/`; categories CRUD, Supabase and Vercel rewrite set up | Done / updated 24 Nov |
-| M3 | Users, argon2 + pepper, login/register, JWT, refresh sessions, RBAC module, audit log; protect categories | 24–25 Nov |
-| M4 | Gear, rentals, groups with permissions; admin dashboard APIs and pages; seed data | 25–26 Nov |
-| Viva | Code defence viva (JWT flow, RBAC module, random code) | 26 Nov |
-| M5 | Live deployment verified on Vercel, README with test accounts, screenshots | 27 Nov |
-| M6 | `docs/FINAL_REPORT.md` (PRD, SRS and TDD of the finished work) and its PDF with screenshots (user side, admin dashboard, request denied by RBAC, expired token rejected, activity log); 5–8 minute video on the live URL; final submission form | by 28 Nov |
+| M3 | Users, argon2 + pepper, login/register, JWT, refresh sessions, RBAC module, audit log; protect categories | Done (28 Nov 2026) |
+| M4 | Gear, rentals, groups with permissions; admin dashboard APIs and pages; seed data | Done (28 Nov 2026) |
+| Viva | Code defence viva (JWT flow, RBAC module, random code) | Done |
+| M5 | Live deployment verified on Vercel, README with test accounts, automated pytest suite | Done (28 Nov 2026) |
+| M6 | `docs/FINAL_REPORT.md` (PRD, SRS and TDD of the finished work) and its PDF with screenshots (user side, admin dashboard, request denied by RBAC, expired token rejected, activity log); 5–8 minute video on the live URL; final submission form | In progress (by 28 Nov 2026) |

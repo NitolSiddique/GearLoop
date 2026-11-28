@@ -4,16 +4,17 @@
 |---|---|
 | Project | GearLoop – Sports & Outdoor Gear Rental Management System |
 | Course | CSE309, Autumn 2026 – Final Project |
-| Version | 2.0 |
-| Status | Draft |
-| Last updated | 24 November 2026 |
+| Version | 2.1 |
+| Status | Final |
+| Last updated | 28 November 2026 |
 
 ### Revision history
 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | Nov 2026 | Initial design (scopes in JWT, Docker Compose, Alembic). |
-| 2.0 | 24 Nov 2026 | Optional items (lockout, automated tests) removed. Redesigned to match the repository and the course requirements: SQLModel + Supabase, Vercel deployment, permissions resolved server-side, refresh sessions with rotation, groups, admin dashboard, RLS. |
+| 2.0 | 24 Nov 2026 | Redesigned to match the repository and the course requirements: SQLModel + Supabase, Vercel deployment, permissions resolved server-side, refresh sessions with rotation, groups, admin dashboard, RLS. |
+| 2.1 | 28 Nov 2026 | Final sync with implemented codebase: added pytest auth/RBAC suite, synced project structure, frontend routes, config casing, and marked Phases 1–6 Done. |
 
 ---
 
@@ -26,7 +27,7 @@
 | ORM / models | SQLModel (SQLAlchemy 2 + Pydantic v2), psycopg 3 |
 | Database | Supabase PostgreSQL through the transaction pooler (`NullPool`) |
 | Auth | PyJWT (HS256), `argon2-cffi` (argon2id) with a server-side pepper |
-| Verification | Manual: Swagger UI (`/api/docs`) and the live checklist (Section 11) |
+| Verification | Automated: `pytest` (`backend/tests/test_auth_rbac.py`); Manual: Swagger UI (`/api/docs`) and the live checklist (Section 11) |
 | Quality | ruff, ESLint, TypeScript strict |
 | Hosting | Vercel (one project, two services: frontend and backend) |
 
@@ -53,16 +54,17 @@ Feature folders, each with `models.py`, `schemas.py`, `service.py` and `router.p
 
 ```
 GearLoop/
-├── vercel.json                  # services + /api rewrite (existing)
+├── vercel.json                  # services, /api rewrite, and frontend SPA rewrite (`source: "/((?!api/|assets/).*)"`)
 ├── .env.example                 # placeholders only
 ├── README.md                    # live URLs, test accounts (email + role), run/test instructions
 ├── docs/                        # 01-prd.md, 02-srs.md, 03-tdd.md
 ├── backend/
-│   ├── main.py                  # app, CORS, exception handlers, router registration, lifespan (create_all)
+│   ├── main.py                  # app, CORS, exception handlers, router registration, lifespan (create_all), local StaticFiles mount for frontend/dist
 │   ├── requirements.txt
+│   ├── requirements-dev.txt     # pytest
 │   ├── app/
 │   │   ├── config.py            # Settings from env (fails fast if secrets missing)
-│   │   ├── database.py          # engine (NullPool), get_session
+│   │   ├── database.py          # engine (NullPool), get_session (raises RuntimeError if VERCEL is set without DATABASE_URL)
 │   │   ├── security.py          # hash/verify password (+pepper), JWT create/decode, refresh token helpers
 │   │   ├── rbac/                # the ONE authorization module (package)
 │   │   │   ├── permissions.py   #   Role, Perm constants, ROLE_PERMISSIONS, require_permission, route-policy check
@@ -80,15 +82,16 @@ GearLoop/
 │   │   ├── groups/              # models, schemas, service, router
 │   │   ├── admin/               # router.py (thin) + service.py (stats, users, moderation, audit, security, export)
 │   │   └── seed.py              # python -m app.seed
-│   └── (no automated tests: optional, dropped)
+│   └── tests/
+│       └── test_auth_rbac.py    # pytest auth & RBAC suite (isolated SQLite test DB)
 └── frontend/
-    ├── vercel.json?             # SPA fallback rewrite to /index.html (verify on live URL)
-    └── src/
+    └── src/                     # (SPA fallback rewrite to /index.html lives in root vercel.json)
         ├── main.tsx, App.tsx    # only the router and providers; no UI pieces or fetch calls here
         ├── types/               # TypeScript types, one file per area: user.ts, gear.ts, rental.ts, group.ts, admin.ts, common.ts
-        ├── services/            # API calls only (no JSX): client.ts (token store, refresh), auth.ts, gear.ts, rentals.ts, groups.ts, admin.ts
+        ├── services/            # API calls only (no JSX): client.ts (token store, refresh), auth.ts, categories.ts, gear.ts, rentals.ts, groups.ts, profile.ts, admin.ts
         ├── auth/                # AuthContext.tsx, ProtectedRoute.tsx
-        ├── components/          # reusable pieces, one component per file: Layout, NavBar, DataTable, Pagination, Spinner, ErrorBanner, EmptyState, ConfirmDialog, GearCard, RentalForm, RentalList, GroupForm, MemberTable ...
+        ├── utils/               # gearImages.ts (catalog photo fallback mapping)
+        ├── components/          # reusable pieces, one component per file: Layout, NavBar, DataTable, Pagination, Spinner, ErrorBanner, EmptyState, ConfirmDialog, FormField, PasswordInput, StatusBadge, ReasonDialog, AssignmentDialog, GroupRentalForm, GroupRentalEditForm, AdminRentalActions
         └── pages/               # one file per screen: public/, user/, admin/ (pages compose components and call services)
 ```
 
@@ -156,7 +159,7 @@ After tables exist, run `ALTER TABLE <t> ENABLE ROW LEVEL SECURITY;` for every t
 ### 5.1 Password hashing with pepper
 ```python
 def _prehash(password: str) -> str:
-    return hmac.new(settings.PASSWORD_PEPPER.encode(), password.encode(), hashlib.sha256).hexdigest()
+    return hmac.new(settings.password_pepper.encode(), password.encode(), hashlib.sha256).hexdigest()
 
 def hash_password(password): return ph.hash(_prehash(password))          # argon2id
 def verify_password(password, stored): 
@@ -266,7 +269,7 @@ def require_permission(*required: str):
 ```
 Public routes declare no dependency and are listed in an explicit `PUBLIC_ROUTES` allow-list. Authenticated-only routes use `Depends(get_current_auth)`.
 
-**Startup route-policy check:** `assert_route_policies(app)` runs in the lifespan, iterates over `app.routes`, and raises if a route is neither in `PUBLIC_ROUTES` nor has `get_current_auth` or `require_permission` in its dependency tree. This enforces FR-RBAC-3 without a test suite.
+**Startup route-policy check:** `assert_route_policies(app)` runs in the lifespan, iterates over `app.routes`, and raises if a route is neither in `PUBLIC_ROUTES` nor has `get_current_auth` or `require_permission` in its dependency tree. This enforces FR-RBAC-3 at startup alongside the pytest suite.
 
 ### 6.2 Ownership helpers (`rbac/ownership.py`)
 - `get_visible_rental(session, rental_id, auth)`: returns the rental if the user owns it, is a member/owner of its group, or has `rental:read:all`; otherwise 404.
@@ -435,8 +438,9 @@ FROM audit_logs WHERE action='login_failed' AND created_at >= :since GROUP BY 1 
 
 | Route | Access |
 |---|---|
-| `/`, `/gear`, `/gear/:id` | public |
+| `/`, `/gear/:id` | public |
 | `/login`, `/register` | guest only (redirects authenticated users) |
+| `/admin/login` | public (admin portal login) |
 | `/my-rentals`, `/rentals/new`, `/rentals/:id` | authenticated |
 | `/groups`, `/groups/:id` | authenticated |
 | `/profile` (tabs: details, password, sessions) | authenticated |
@@ -464,7 +468,7 @@ Direct visits to `/admin/users` or `/my-rentals` must return `index.html`. A cat
 
 ## 11. Verification Strategy
 
-Automated tests are out of scope (optional in the course). Correctness is checked manually using the OpenAPI docs and the demo accounts, mainly on the live deployment.
+Core auth and RBAC rules are verified by the automated pytest suite (`backend/tests/test_auth_rbac.py` using an isolated SQLite test database). Correctness is also checked manually using the OpenAPI docs and the demo accounts, mainly on the live deployment.
 
 | Area | Manual check |
 |---|---|
@@ -541,12 +545,12 @@ Register/login/logout; reload keeps the session; ≤15-minute token expiry then 
 | Phase | Work | Status |
 |---|---|---|
 | 0 | Categories CRUD, Supabase config (NullPool), Vercel rewrite, basic React page | Done |
-| 1 | `config`, `security`, `users`, `auth` (register, login, refresh, logout, sessions, change password), `audit`, `rbac`, `deps`; guard categories | 24–25 Nov |
-| 2 | Gear, rentals (create, approve, issue, return, cancel, delete), overlap check | 25 Nov |
-| 3 | Groups and group rentals with member permissions | 25–26 Nov |
-| 4 | Admin APIs: stats, users, ban/unban, role, sessions, bulk, moderation, audit, security, exports | 26 Nov |
-| 5 | Frontend: router, AuthContext, guards, catalog, rentals, groups, profile, admin pages | in parallel, 25–27 Nov |
-| 6 | Seed, README, live verification, screenshots | 27 Nov |
+| 1 | `config`, `security`, `users`, `auth` (register, login, refresh, logout, sessions, change password), `audit`, `rbac`, `deps`; guard categories | Done |
+| 2 | Gear, rentals (create, approve, issue, return, cancel, delete), overlap check | Done |
+| 3 | Groups and group rentals with member permissions | Done |
+| 4 | Admin APIs: stats, users, ban/unban, role, sessions, bulk, moderation, audit, security, exports | Done |
+| 5 | Frontend: router, AuthContext, guards, catalog, rentals, groups, profile, admin pages | Done |
+| 6 | Seed, README, live verification, automated pytest suite | Done |
 
 Viva on 26 Nov: be ready to explain the token flow (Sections 5.2–5.5), the RBAC module (Section 6) and any file at random.
 
