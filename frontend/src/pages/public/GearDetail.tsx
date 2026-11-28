@@ -8,7 +8,7 @@ import { getGear, getGearAvailability } from "../../services/gear"
 import type { BookedRange, GearRead } from "../../types/gear"
 import { GEAR_FALLBACK_IMAGE, getGearImage } from "../../utils/gearImages"
 
-const money = (amount: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(amount)
+const money = (amount: number) => `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(amount)}`
 const date = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString()
 
 export default function GearDetail() {

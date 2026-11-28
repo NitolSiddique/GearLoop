@@ -140,7 +140,7 @@ export default function AdminRentalActions({
       )}
       {rental.late_fee !== null && (
         <p>
-          Late fee: <strong>{rental.late_fee}</strong>
+          Late fee: <strong>${rental.late_fee}</strong>
         </p>
       )}
       <ReasonDialog

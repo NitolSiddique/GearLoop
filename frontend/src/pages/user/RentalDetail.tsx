@@ -19,7 +19,7 @@ import type { RentalRead } from "../../types/rental";
 
 type Action = "cancel" | "delete" | null;
 const showAmount = (value: number) =>
-  new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value);
+  `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)}`;
 const showDate = (value: string) =>
   new Date(`${value}T00:00:00`).toLocaleDateString();
 const deletableStatuses = ["PENDING", "REJECTED", "CANCELLED", "RETURNED"];

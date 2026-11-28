@@ -11,7 +11,7 @@ import type { RentalRead, RentalStatus } from "../../types/rental"
 
 const PAGE_SIZE = 10
 const statuses: Array<RentalStatus | "ALL"> = ["ALL", "PENDING", "APPROVED", "REJECTED", "ISSUED", "RETURNED", "CANCELLED"]
-const showAmount = (value: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)
+const showAmount = (value: number) => `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)}`
 const showDate = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString()
 
 export default function MyRentals() {

@@ -22,7 +22,7 @@ import { updateRental } from "../../services/rentals"
 const PAGE_SIZE = 6
 const rentalStatuses: Array<RentalStatus | "ALL"> = ["ALL", "PENDING", "APPROVED", "REJECTED", "ISSUED", "RETURNED", "CANCELLED"]
 const showDate = (value: string) => new Date(`${value}T00:00:00`).toLocaleDateString()
-const showAmount = (value: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)
+const showAmount = (value: number) => `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)}`
 
 type Confirmation = { type: "delete-group" } | { type: "remove-member"; member: MemberRead } | null
 

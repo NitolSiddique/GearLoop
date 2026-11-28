@@ -12,7 +12,7 @@ import type { Category, GearRead } from "../../types/gear"
 import { GEAR_FALLBACK_IMAGE, getGearImage } from "../../utils/gearImages"
 
 const PAGE_SIZE = 12
-const money = (amount: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(amount)
+const money = (amount: number) => `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(amount)}`
 
 export default function Catalog() {
   const [categories, setCategories] = useState<Category[]>([])

@@ -12,7 +12,7 @@ import type { BookedRange, GearRead } from "../../types/gear"
 import type { FieldError } from "../../types/common"
 
 const SIZE = 100
-const showAmount = (value: number) => new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)
+const showAmount = (value: number) => `$${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)}`
 const dayCount = (start: string, end: string) => Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86_400_000)
 
 export default function NewRental() {
