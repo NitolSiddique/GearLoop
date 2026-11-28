@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom"
 import { useAuth } from "../../auth/AuthContext"
 import ErrorBanner from "../../components/ErrorBanner"
 import FormField from "../../components/FormField"
+import PasswordInput from "../../components/PasswordInput"
 import { ApiError } from "../../services/client"
 
 export default function Login() {
@@ -59,9 +60,8 @@ export default function Login() {
             />
           </FormField>
           <FormField label="Password" htmlFor="login-password">
-            <input
+            <PasswordInput
               id="login-password"
-              type="password"
               autoComplete="current-password"
               required
               value={password}

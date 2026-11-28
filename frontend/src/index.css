@@ -1535,6 +1535,38 @@ small,
 .admin-login-card input::placeholder {
   color: #64748b;
 }
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-input {
+  padding-right: 2.75rem;
+}
+.password-toggle {
+  position: absolute;
+  right: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.password-toggle:hover {
+  color: var(--ink);
+}
+.admin-login-card .password-toggle {
+  color: #94a3b8;
+}
+.admin-login-card .password-toggle:hover {
+  color: #ffffff;
+}
 .admin-back-link {
   display: inline-block;
   margin-top: 1.25rem;

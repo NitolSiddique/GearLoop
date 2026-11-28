@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../../auth/AuthContext"
 import FormField from "../../components/FormField"
+import PasswordInput from "../../components/PasswordInput"
 import { login as authLogin, logout as authLogout, me as authMe } from "../../services/auth"
 import { ApiError } from "../../services/client"
 
@@ -62,9 +63,8 @@ export default function AdminLogin() {
             />
           </FormField>
           <FormField label="Password" htmlFor="admin-login-password">
-            <input
+            <PasswordInput
               id="admin-login-password"
-              type="password"
               autoComplete="current-password"
               required
               value={password}
