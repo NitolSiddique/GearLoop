@@ -4,8 +4,8 @@ Sports & outdoor gear rental management system (CSE309 Final Project).
 
 React + TypeScript frontend, FastAPI backend, Supabase PostgreSQL, deployed on Vercel.
 
-- **Live app:** _add your Vercel URL here_
-- **API docs:** `<live url>/api/docs`
+- **Live app:** https://gearloop-rouge.vercel.app
+- **API docs:** https://gearloop-rouge.vercel.app/api/docs
 - **Documentation:** [`docs/01-prd.md`](docs/01-prd.md), [`docs/02-srs.md`](docs/02-srs.md), [`docs/03-tdd.md`](docs/03-tdd.md)
 
 ## Test accounts
